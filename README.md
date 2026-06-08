@@ -32,3 +32,7 @@ Phase 3: Validation & Deployment
 ```
 
 Start with `gaf-workflow-orchestrator` and it will route you to the right skill for your current phase and intent.
+
+## License
+
+Copyright 2025 Miguel Carrera. Licensed under the [Apache License 2.0](LICENSE).
