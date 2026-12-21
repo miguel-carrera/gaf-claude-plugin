@@ -34,8 +34,8 @@ Read `Test/{task_id}/task-definition.md` and `Test/{task_id}/manifest.yaml`:
 
 - [ ] `task-definition.md` exists with all 5 sections complete (no unresolved TODO markers in critical fields: STORAGE_ID, ENTITY, REQUIRED_FIELDS, TRIGGER, LOGIC_STEPS, HARD_CONSTRAINTS, OUTPUT_SPECIFICATION).
 - [ ] `manifest.yaml` exists with `task_id`, `name`, `version`, `storage_dependencies`, and `failure_protocol`.
-- [ ] `STATUS` in `task-definition.md` is `APPROVED` or `IN_DEVELOPMENT` (not `DRAFT` — DRAFT means Phase 1 was never signed off).
 - [ ] Task is registered in `task-registry/task-catalog.yaml` with `task_id` present.
+- [ ] `STATUS` in `task-definition.md` is not `DRAFT` (DRAFT means Phase 1 was never signed off).
 
 **Blocker if any item is missing.**
 
@@ -56,6 +56,14 @@ Read `Test/{task_id}/task-definition.md` and `Test/{task_id}/manifest.yaml`:
 - [ ] Phase 3 validation has been run and produced a PASS result (checklist completed, no blocking issues).
 - [ ] `templates/validation-checklist-template.md` has been filled and signed off.
 - [ ] All 10 checklist items from `gaf-phase3-validation-runner` are confirmed PASS or N/A.
+- [ ] `status` in `task-catalog.yaml` and `STATUS` in `task-definition.md` are both `VALIDATED`. `deploy-task.js` refuses any other catalog status. This also applies to a new deploy of a task that is already `ACTIVE`: it must be validated and set to `VALIDATED` again.
+
+`VALIDATED` alone is not evidence: the checklist results are still required. If the evidence is
+complete and only the status is missing → **NO-GO**, with this as the required action:
+```bash
+# task-validated.json: { "task_id": "{task_id}", "status": "VALIDATED" }
+node scripts/register-task.js task-validated.json
+```
 
 If Phase 3 evidence cannot be confirmed → **NO-GO**. Do not proceed.
 
@@ -118,6 +126,7 @@ node scripts/publish-library.js {category} {lib-name} [major|minor|patch]
 | Phase 1 docs complete | ✅ PASS / ❌ FAIL |
 | Phase 2 implementation complete | ✅ / ❌ |
 | Phase 3 validation evidence | ✅ / ❌ |
+| Status is VALIDATED | ✅ / ❌ |
 | Shared dependencies published | ✅ / ❌ |
 | Ownership clear | ✅ / ⚠️ WARNING / ❌ |
 | Failure protocol testable | ✅ / ❌ |
@@ -127,10 +136,7 @@ node scripts/publish-library.js {category} {lib-name} [major|minor|patch]
 **Requires explicit user confirmation before proceeding.**
 
 1. Confirm shared libraries are published (Step 4 above).
-2. Confirm task is registered in catalog (or register first if new):
-   ```bash
-   node scripts/register-task.js <task-payload.json>
-   ```
+2. Confirm the task's status in `task-catalog.yaml` is `VALIDATED` (Step 3 above).
 3. Run deploy from core-knowledge root:
    ```bash
    node scripts/deploy-task.js {task_id}
@@ -138,7 +144,7 @@ node scripts/publish-library.js {category} {lib-name} [major|minor|patch]
    The script copies `Test/{task_id}/` → `Production/{task_id}/`, sets `STATUS: ACTIVE`,
    and updates `task-catalog.yaml`.
 
-4. If deploy aborts (unpublished shared library or missing catalog entry),
+4. If deploy aborts (unpublished shared library, or a status other than `VALIDATED`),
    resolve the reported issue and re-run.
 
 ### Post-Promotion Smoke Checks

@@ -40,6 +40,7 @@ Phase 2: Implementation
 
 Phase 3: Validation & Testing
   └─ Final validation before deploy → gaf-phase3-validation-runner
+       → after PASS and user sign-off: set status VALIDATED via register-task.js
   └─ Go/no-go + deployment → gaf-predeploy-readiness-advisor
        → then: node scripts/deploy-task.js <task_id> (core-knowledge root)
        → only after explicit user confirmation
@@ -186,7 +187,7 @@ If BLOCKED: list exact missing artifacts or checklist items.
 
 - Never skip a phase or allow Phase 2 work without complete Phase 1 artifacts.
 - Never route a sub-task or module of a COMPLEX/MID_COMPLEX task to gaf-task-bootstrapper. Modules are `scripts/` files under the parent task — they are never registered in the catalog and never get their own task folder.
-- Never auto-promote to Production. Deployment requires explicit user confirmation, then `node scripts/deploy-task.js <task_id>` from core-knowledge root.
+- Never auto-promote to Production. Deployment requires explicit user confirmation, then `node scripts/deploy-task.js <task_id>` from core-knowledge root. The script requires status `VALIDATED` in the catalog.
 - Never edit governed Brain files directly (task-catalog, storage-map, data-dictionary, schemas, project-config). Always use the corresponding script.
 - Never invent storage nodes, schema fields, or governance-critical values. Use TODO markers.
 - If required inputs are missing (task_id, owner, complexity tier, storage dependencies), ask for them before routing — do not guess.

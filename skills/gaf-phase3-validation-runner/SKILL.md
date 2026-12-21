@@ -14,8 +14,8 @@ description: >
 
 Execute the mandatory validation checklist and produce clear, evidence-backed
 pass/fail results for every item. A PASS is only valid when all blocking items
-are satisfied. This checklist must be completed and signed off before
-`deploy-task.js` can be run.
+are satisfied. This checklist must be completed and signed off before the task's
+status is set to `VALIDATED`, which `deploy-task.js` requires.
 
 ---
 
@@ -189,7 +189,15 @@ Use `templates/validation-checklist-template.md` to record formal sign-off. Retu
 10. Performance: {PASS|FAIL|N/A} — {brief evidence}
 
 ### Recommended Next Step
-{Fix list with specific items | Proceed to gaf-predeploy-readiness-advisor}
+{Fix list with specific items | Set status to VALIDATED, then proceed to gaf-predeploy-readiness-advisor}
+```
+
+After a PASS **and** the user's explicit sign-off, the status is set from the core-knowledge root.
+The script updates `task-catalog.yaml` and `task-definition.md`:
+
+```bash
+# task-validated.json: { "task_id": "{task_id}", "status": "VALIDATED" }
+node scripts/register-task.js task-validated.json
 ```
 
 ---
@@ -197,6 +205,7 @@ Use `templates/validation-checklist-template.md` to record formal sign-off. Retu
 ## Guardrails
 
 - Do not mark PASS when any blocking issue exists.
+- Never set `VALIDATED` on a FAIL, or without the user's sign-off.
 - Do not skip checklist items — if an item cannot be verified, explain why and flag as a blocker.
 - Separate hard blockers (will cause runtime failure or governance violation) from informational gaps (nice to have).
 - Do not run Phase 3 on Production artifacts — this checklist is for the Test environment before promotion.
