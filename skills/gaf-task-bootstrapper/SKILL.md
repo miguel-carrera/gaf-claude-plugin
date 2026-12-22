@@ -265,7 +265,7 @@ Present a summary and get explicit user sign-off before marking Phase 1 complete
 ## Phase 1 Completion Checklist
 
 - [ ] All 7 intake sections captured (no invented values)
-- [ ] task-definition.md created with all 5 sections complete
+- [ ] task-definition.md created with all 6 sections complete
 - [ ] manifest.yaml created with all storage_dependencies declared
 - [ ] All STORAGE_ID values confirmed in storage-map.yaml
 - [ ] All ENTITY values confirmed in data-dictionary.yaml

@@ -114,7 +114,7 @@ If it is a **new top-level task**:
 Before routing, verify the prior phase is complete.
 
 **Phase 2 prerequisite check** (required before any implementation work):
-- `task-definition.md` exists and is complete (all 7 sections filled, no TODO blockers)
+- `task-definition.md` exists and is complete (all 6 sections filled, no TODO blockers)
 - `manifest.yaml` exists with `storage_dependencies` declared
 - All storage nodes are mapped to `storage-map.yaml` and `data-dictionary.md`
 - User has confirmed Phase 1 artifacts

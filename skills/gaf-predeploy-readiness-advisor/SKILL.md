@@ -32,7 +32,7 @@ Never auto-promote. Deployment requires explicit user confirmation.
 
 Read `Test/{task_id}/task-definition.md` and `Test/{task_id}/manifest.yaml`:
 
-- [ ] `task-definition.md` exists with all 5 sections complete (no unresolved TODO markers in critical fields: STORAGE_ID, ENTITY, REQUIRED_FIELDS, TRIGGER, LOGIC_STEPS, HARD_CONSTRAINTS, OUTPUT_SPECIFICATION).
+- [ ] `task-definition.md` exists with all 6 sections complete (no unresolved TODO markers in critical fields: STORAGE_ID, ENTITY, REQUIRED_FIELDS, TRIGGER, LOGIC_STEPS, HARD_CONSTRAINTS, OUTPUT_SPECIFICATION).
 - [ ] `manifest.yaml` exists with `task_id`, `name`, `version`, `storage_dependencies`, and `failure_protocol`.
 - [ ] Task is registered in `task-registry/task-catalog.yaml` with `task_id` present.
 - [ ] `STATUS` in `task-definition.md` is not `DRAFT` (DRAFT means Phase 1 was never signed off).
